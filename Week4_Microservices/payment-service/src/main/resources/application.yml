@@ -1,0 +1,28 @@
+server:
+  port: 8095
+spring:
+  application:
+    name: payment-service
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, circuitbreakers, retries
+  health:
+    circuitbreakers:
+      enabled: true
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      paymentCB:
+        register-health-indicator: true
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+  retry:
+    instances:
+      paymentRetry:
+        max-attempts: 3
+        wait-duration: 500ms

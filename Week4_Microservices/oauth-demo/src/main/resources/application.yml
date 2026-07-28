@@ -1,0 +1,15 @@
+server:
+  port: 8096
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: YOUR-CLIENT-ID
+            client-secret: YOUR-CLIENT-SECRET
+            scope: openid, profile, email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        provider:
+          google:
+            issuer-uri: https://accounts.google.com
