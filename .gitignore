@@ -1,0 +1,35 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+hs_err_pid*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Node / React / Angular
+node_modules/
+dist/
+build/
+.angular/
+coverage/
+package-lock.json
+yarn.lock
+
+# Logs
+*.log
+logs/
+
+# Env / secrets
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
